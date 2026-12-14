@@ -1,7 +1,7 @@
 ---
-title: "Sniffies Project v0.5.0: Read Receipts and Better Filters"
+title: "Sniffies Project v0.5.0: Read Receipts, Auto Chats, and Better Filters"
 date: 2026-11-18
-description: "Read receipts, filters that can include profiles where filter prop = undefined, bug fixes"
+description: "Read receipts, auto chats, filters that can include profiles where filter prop = undefined, bug fixes"
 draft: false
 version: "0.5.0"
 project: SniffiesProject
@@ -13,15 +13,19 @@ import SniffiesPrivacyPolicy from "../../components/ui/SniffiesPrivacyPolicy.ast
 
 ## What's new?
 
-Two things this release: Read Receipts, the fourth Premium Feature, and a round of fixes and improvements to Profile Filters.
+Three things this release: Read Receipts, Auto Chats, and improvements to Profile Filters.
 
 ### Read Receipts
 
-With Read Receipts on, a "Seen" marker appears under the last message you sent that the other person has read. It looks like the one Sniffies shows paid accounts, and if you have Sniffies Plus the project leaves Sniffies' own marker alone.
+Sniffies paid accounts show a "Seen" read receipt under the last message you sent someone that they have seen. This read receipt is part of the conversation initialization for both paid and free accounts. Even as a free account, you receive information about whether your messages have been read, Sniffies just doesn't show you that read receipt. With this feature on, a "Seen" marker appears under the last message you sent that the other person has read.
 
-The marker updates when you open or reload a chat. It does not update live while the chat is open: Sniffies tells the page about new read state over a websocket, and the project only reads the message history loaded with the chat. If you're waiting on a "Seen" to show up, reload.
+The marker updates when you open or reload a chat. It does not update live while the chat is open. This is because Sniffies pushes new read receipts over a websocket, but only for paid accounts. Since the Sniffies project can only read the read receipts from message initialization, you need to reload the chat in order to see the read receipt update.
 
 ![Messages sent by a free account can see the read receipt of other accounts after chat initialization](../media/sniffies-project-v05-read-receipt.jpg)
+
+### Auto Chats
+
+A row of saved messages that sits above the chat input. Tapping an auto chat message fills the chat input so you can quickly and easily send generic messages. These messages get saved in your browser's local storage.
 
 ### Better Profile Filters
 
@@ -38,12 +42,16 @@ As before, filters apply to the map only. Your chats are never hidden.
 
 ## How do I use these features?
 
-**Profile Filters:** nothing to change. Open the "Profile Filters" section as before; the "include profiles with none listed" option appears on each filter row.
+**Profile Filters:** Enable in the extension panel. Open the "Profile Filters" section as before; the "include profiles with none listed" option appears on each filter row.
+
+{/* TODO: no, fix */}
+**Auto Chats:** Enable in the extension panel. Open a chat and tap `+` to create a new saved message. After a message has been saved, tap its `×` to delete it. If the row runs off the screen, swipe it, or drag it with your mouse.
 
 **Read Receipts:** open the "Premium Features" section of the popup (Chrome extension) or panel (userscript, bookmarklet), turn on the master toggle, then switch on "Read Receipts". It is off by default.
 
 | Feature                                                   | Chrome extension | Userscript | Bookmarklet |
 | --------------------------------------------------------- | ---------------- | ---------- | ----------- |
+| **Auto Chats**                                            | Yes              | Yes        | Yes         |
 | **Premium Features**                                      |                  |            |             |
 | &nbsp;&nbsp;↳ Location spoofing                           | Yes              | Yes        | No          |
 | &nbsp;&nbsp;↳ Profiles outside your free radius           | Yes              | Yes        | Yes         |
@@ -53,9 +61,8 @@ As before, filters apply to the map only. Your chats are never hidden.
 ## What's next?
 
 - Carry over the "what's next?" from 0.4:
-    - dismissing profiles from map
+    - dismissing profiles from the map
     - fake profile detection
-    - auto chat options
 - Talking with users, working around the block limit
 
 - Pinning profiles: this proves technically infeasible

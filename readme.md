@@ -71,7 +71,7 @@ blog/
 │   │   ├── Footer.astro
 │   │   ├── PostCard.astro           # Card for blog, project, and release listings
 │   │   ├── ContentWarningGate.astro
-│   │   ├── Embed.astro
+│   │   ├── Embed.astro                # Wrap a link in an .mdx post to embed it (Web Archive links)
 │   │   ├── GithubSnippet.astro
 │   │   ├── ReportForm.astro
 │   │   ├── ThemeToggle.astro
@@ -85,7 +85,7 @@ blog/
 │   │   ├── CareerPage.astro         # Wraps career entries
 │   │   └── InstallPage.astro        # Wraps Sniffies install guides
 │   │
-│   ├── lib/                         # Helpers: embeds, feature flags, Sniffies release/bookmarklet logic
+│   ├── lib/                         # Helpers: feature flags, Sniffies release/bookmarklet logic
 │   ├── scripts/                     # Client scripts: theme init/toggle, content warning ack check
 │   ├── styles/
 │   │   ├── global.css
@@ -136,7 +136,6 @@ Common to all collections: `title`, `date`, `description` (all required), `draft
 | `version`        | releases              | Optional.                                                                                      |
 | `private`        | releases              | `true` pulls it from the public site: no page, and it's left out of the list and project page. |
 | `company`        | career                | Optional.                                                                                      |
-| `embedUrl`       | career                | Optional URL to embed (LinkedIn post, YouTube video, tweet).                                   |
 | `contentWarning` | all                   | Optional. Must be a key in `src/content/contentWarnings.ts` (currently `sniffies`).            |
 
 Example frontmatter for each type:

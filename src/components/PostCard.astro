@@ -23,7 +23,7 @@ const href =
 <article class={variant}>
   <time datetime={date.toISOString()}>{formatted}</time>
   <h2><a href={href}>{title}</a></h2>
-  <p>{description}</p>
+  {description && <p>{description}</p>}
 </article>
 
 <style>

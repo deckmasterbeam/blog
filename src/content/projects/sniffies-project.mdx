@@ -92,7 +92,7 @@ Report suspected bot accounts (malware-link spammers, fake "OnlyFans" profiles) 
 
 ### Profile filters
 
-Adds new filters to Sniffies filter menu: 
+Adds new filters to the Sniffies filter menu: 
 - Gender: filter to include/exclude any combination of: men, women, non-binary, undefined.
 - Height and Weight
 - Online After: Similar to online now, but it filters down profiles to only the users who have been online within N minutes (rolling or static length of time)
@@ -117,6 +117,16 @@ Modifies existing filters in the Sniffies filter menu:
 
 **How to use it:** open the extension panel, turn on "Expanded Filters", then open the filter menu. Gender, Height, Weight and Online After will appear in the menu. Changes to these filters require a page reload to take effect. Click the "Reload to apply" button to reload quickly.
 
+### Auto chats
+
+A row of your saved messages above the chat input. They're saved in your browser's storage for sniffies.com.
+
+**Supported on:** Chrome Extension, Userscript, Bookmarklet.
+
+![An example of auto chats that a user has entered](../media/sniffies-project-v05-auto-chat.png)
+
+**How to use it:** there's nothing to turn on. Open a chat and tap `+` to save a message. Tap a saved message to put it in the chat input, replacing anything already typed there, then press Send. Tap its `×` to remove it. If the row runs off the screen, swipe it, or drag it with your mouse.
+
 <LinkButton
   href="/projects/sniffies-project/install/"
   label="Install Sniffies Tools"
@@ -134,6 +144,12 @@ Modifies existing filters in the Sniffies filter menu:
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>Auto chats</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
     <tr>
       <td>Bot reporting & blocking</td>
       <td>✅</td>

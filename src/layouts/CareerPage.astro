@@ -1,20 +1,17 @@
 ---
 import Base from "./Base.astro";
 import ContentWarningGate from "../components/ContentWarningGate.astro";
-import Embed from "../components/Embed.astro";
 import type { ContentWarningKey } from "../content/contentWarnings";
 
 interface Props {
   title: string;
   date: Date;
-  description: string;
+  description?: string;
   company?: string;
-  embedUrl?: string;
   contentWarning?: ContentWarningKey;
 }
 
-const { title, date, description, company, embedUrl, contentWarning } =
-  Astro.props;
+const { title, date, description, company, contentWarning } = Astro.props;
 const formatted = date.toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
@@ -33,7 +30,6 @@ const formatted = date.toLocaleDateString("en-US", {
       <div class="content">
         <slot />
       </div>
-      {embedUrl && <Embed url={embedUrl} />}
     </ContentWarningGate>
   </article>
 </Base>

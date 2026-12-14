@@ -1,55 +1,42 @@
 ---
-import { resolveEmbed } from "../lib/embeds";
+const html = await Astro.slots.render("default");
 
-interface Props {
-  url: string;
-}
-
-const { url } = Astro.props;
-const embed = resolveEmbed(url);
+// "if_" asks the Web Archive for the page without its toolbar, for framing.
+const snapshot = html.match(
+  /href="(https:\/\/web\.archive\.org\/web\/\d+)(?:[a-z]{2}_)?(\/[^"]+)"/,
+);
+const archived =
+  snapshot &&
+  `${snapshot[1]}if_${snapshot[2]}`.replace(/&(?:amp|#x26|#38);/g, "&");
 ---
 
 {
-  embed.kind === "linkedin" && (
-    <div class="embed embed-linkedin">
-      <iframe
-        src={embed.src}
-        height="570"
-        width="504"
-        frameborder="0"
-        allowfullscreen
-        title="Embedded LinkedIn post"
-      />
-    </div>
+  archived && (
+    <iframe
+      class="archive"
+      src={archived}
+      title="Archived copy of the linked page"
+      loading="lazy"
+      sandbox="allow-scripts allow-same-origin allow-popups"
+    />
   )
 }
-{
-  embed.kind === "link" && (
-    <div class="embed embed-link">
-      <a href={embed.url} target="_blank" rel="noopener noreferrer">
-        {embed.url} &#8599;
-      </a>
-    </div>
-  )
-}
+<div class="link">
+  <Fragment set:html={html} />
+</div>
 
 <style>
-  .embed {
-    margin-top: 2rem;
-  }
-
-  .embed-linkedin {
-    max-width: 504px;
-  }
-
-  .embed-linkedin iframe {
-    max-width: 100%;
+  .archive {
+    display: block;
+    width: 100%;
+    height: 570px;
+    margin: 2rem 0 0.5rem;
     border: 1px solid var(--color-border);
     border-radius: 6px;
+    background: #fff;
   }
 
-  .embed-link a {
-    font-size: 0.9rem;
-    color: var(--color-muted);
+  .link {
+    overflow-wrap: anywhere;
   }
 </style>

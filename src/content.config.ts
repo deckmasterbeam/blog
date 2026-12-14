@@ -57,10 +57,9 @@ const career = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    description: z.string(),
+    description: z.string().optional(),
     draft: z.boolean().default(false),
     company: z.string().optional(),
-    embedUrl: z.string().url().optional(), // e.g. a LinkedIn post, YouTube video, or tweet to embed
     contentWarning: z.enum(contentWarningKeys).optional(), // key into contentWarnings.ts
   }),
 });
