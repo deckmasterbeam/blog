@@ -22,7 +22,9 @@ import ageFilter from "../media/sniffies-project-v05-age-filter.png"
 import report1 from "../media/sniffies-project-v04-report-1.png";
 import report2 from "../media/sniffies-project-v04-report-2.png";
 
-The "Sniffies Project" is a set of tools that recreate and expand functionality for [sniffies.com](https://sniffies.com). It builds as a Chrome extension, an iOS/desktop/Android userscript, and a bookmarklet.
+[Sniffies.com](https://sniffies.com), in the vauguest and most general terms, is a social networking platform for connecting people based on shared interests and location. IYKYK.
+
+The "Sniffies Project" is a set of features that expand functionality for Sniffies. It builds as a Chrome extension, an iOS/desktop/Android userscript, and a bookmarklet.
 
 **Account types:** This tool has only been tested against free and paid Sniffies accounts. It has not been tested against anonymous accounts.
 
@@ -125,7 +127,13 @@ A row of your saved messages above the chat input. They're saved in your browser
 
 ![An example of auto chats that a user has entered](../media/sniffies-project-v05-auto-chat.png)
 
-**How to use it:** there's nothing to turn on. Open a chat and tap `+` to save a message. Tap a saved message to put it in the chat input, replacing anything already typed there, then press Send. Tap its `×` to remove it. If the row runs off the screen, swipe it, or drag it with your mouse.
+**How to use it:** it's on by default; use the "Auto Chats" switch in the extension popup or panel to turn it off. Open a chat and tap `+` to save a message, with an optional title. Tap a saved message to put it in the chat input, replacing anything already typed there, then press Send. Tap its `×` to remove it (you'll be asked to confirm). If the row runs off the screen, swipe it, or drag it with your mouse.
+
+### Report a problem
+
+A "Report a problem" button at the bottom of the extension popup or panel. Describe what went wrong and, if you'd like a reply, add an email address (optional). The report is sent with your Sniffies user GUID and the client version.
+
+**Supported on:** Chrome Extension, Userscript, Bookmarklet.
 
 <LinkButton
   href="/projects/sniffies-project/install/"
