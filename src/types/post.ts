@@ -27,7 +27,7 @@ export type CareerPost = {
   type: "career";
   title: string;
   date: Date;
-  description: string;
+  description?: string;
   slug: string;
 };
 

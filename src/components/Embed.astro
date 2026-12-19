@@ -1,55 +1,88 @@
 ---
-import { resolveEmbed } from "../lib/embeds";
+const html = await Astro.slots.render("default");
 
-interface Props {
-  url: string;
-}
-
-const { url } = Astro.props;
-const embed = resolveEmbed(url);
+// "if_" asks the Web Archive for the page without its toolbar, for framing.
+const snapshot = html.match(
+  /href="(https:\/\/web\.archive\.org\/web\/\d+)(?:[a-z]{2}_)?(\/[^"]+)"/,
+);
+const archived =
+  snapshot &&
+  `${snapshot[1]}if_${snapshot[2]}`.replace(/&(?:amp|#x26|#38);/g, "&");
 ---
 
 {
-  embed.kind === "linkedin" && (
-    <div class="embed embed-linkedin">
+  archived && (
+    <div class="archive">
+      <p>Loading archived page from the Web Archive…</p>
       <iframe
-        src={embed.src}
-        height="570"
-        width="504"
-        frameborder="0"
-        allowfullscreen
-        title="Embedded LinkedIn post"
+        src={archived}
+        title="Archived copy of the linked page"
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-popups"
+        onload="this.previousElementSibling.remove(); this.style.background = '#fff'"
       />
     </div>
   )
 }
-{
-  embed.kind === "link" && (
-    <div class="embed embed-link">
-      <a href={embed.url} target="_blank" rel="noopener noreferrer">
-        {embed.url} &#8599;
-      </a>
-    </div>
-  )
-}
+<div class="link">
+  <Fragment set:html={html} />
+</div>
 
 <style>
-  .embed {
-    margin-top: 2rem;
-  }
-
-  .embed-linkedin {
-    max-width: 504px;
-  }
-
-  .embed-linkedin iframe {
-    max-width: 100%;
+  .archive {
+    position: relative;
+    height: 570px;
+    margin: 2rem 0 0.5rem;
     border: 1px solid var(--color-border);
     border-radius: 6px;
+    overflow: hidden;
   }
 
-  .embed-link a {
-    font-size: 0.9rem;
+  .archive p {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0;
     color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .archive p::before {
+    content: "";
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-text);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archive p::before {
+      animation: none;
+    }
+  }
+
+  iframe {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    color-scheme: light; /* a mismatch makes browsers paint over the note */
+  }
+
+  .link {
+    overflow-wrap: anywhere;
   }
 </style>

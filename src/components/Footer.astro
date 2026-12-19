@@ -1,13 +1,20 @@
 ---
 import BuyMeACoffee from "./ui/BuyMeACoffee.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 ---
 
 <footer>
   <BuyMeACoffee />
+  <ThemeToggle />
 </footer>
 
 <style>
   footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
     padding: 2rem 0;
     border-top: 1px solid var(--color-border);
     color: var(--color-muted);

@@ -1,31 +1,81 @@
 ---
-title: "Sniffies Project v0.5"
-date: 2026-01-01
-description: ""
-draft: true
-projectTag: SniffiesProject
+title: "Sniffies Project v0.5.0: Read Receipts, Auto Chats, and Better Filters"
+date: 2026-11-18
+description: "Read receipts, auto chats, filters that can include profiles where filter prop = undefined, bug fixes"
+draft: false
+version: "0.5.0"
+project: SniffiesProject
 contentWarning: sniffies
 ---
 
 import SniffiesInstallPicker from "../../components/ui/SniffiesInstallPicker.astro";
 import SniffiesPrivacyPolicy from "../../components/ui/SniffiesPrivacyPolicy.astro";
 
-## Previous whats next:
-
-- **Dismiss from map:** hide a profile from the map for 24 hours without blocking them.
-- **Auto-detecting fake profiles:** auto block and auto report profiles with content that suggest they are fake, ex: "Subscribe to my OF".
-- **Auto chat:** Grindr-style saved chat messages
-- **Pinnging profiles:** Another premium feature I think I can make work through the project.
-
 ## What's new?
 
+A few new features in this release: Read Receipts, Auto Chats, and improvements to Profile Filters.
 
+### Read Receipts
+
+Paid accounts on Sniffies show a "Seen" read receipt under the last message you sent someone that they have seen. Normally, this read receipt is only shown to paid accounts. But, the read receipt is included in the conversation initialization for both paid and free accounts. I  think this  behavior is super interesting, really its just the client that decides whether to show you the read receipt or not. This feature exposes that read receipt to free accounts, so you can see when your messages have been read by the other person.
+
+The marker updates when you open or reload a chat. It does not update live while the chat is open. This is because Sniffies pushes new read receipts over a websocket, but only for paid accounts. Since the Sniffies project can only read the read receipts from message initialization, you need to reload the chat in order to see the read receipt update.
+
+![Messages sent by a free account can see the read receipt of other accounts after chat initialization](../media/sniffies-project-v05-read-receipt.jpg)
+
+### Auto Chats
+
+Grindr has a cool feature that allows users to save messages so that they can easily sent them later. A row of saved messages sits above the chat input. Tapping a saved auto chat message fills the chat input so you can quickly and easily send saved messages. You can give each message an optional title, which is shown on the button instead of the full text. These messages get saved in your browser's local storage.
+
+![An example of auto chats that a user has entered](../media/sniffies-project-v05-auto-chat.png)
+
+### Better Profile Filters
+
+Profile Filters got the biggest rework since 0.4.
+
+- **Include profiles with none listed:** every filter now has an "include profiles with none listed" option. Say you filter by age but a profile has no age on it. Before, that profile was always hidden. Now you choose whether it stays visible.
+- **Filter replacement fixes:** several bugs in how my filters replace Sniffies' filters are fixed.
+- **Metric and imperial:** height and weight filters now read the unit setting from your Sniffies settings properly.
+- **Online after vs. cruising now:** turning on "Online after" now turns off "Cruising now", since the two contradict each other.
+
+As before, filters apply to the map only. Your chats are never hidden.
+
+![Age filter shows "include profiles with none listed" option](../media/sniffies-project-v05-age-filter.png)
+
+### Smaller changes
+
+- **Report a problem:** a new report path that ideally will lower the threshold for reporting a problem with the extension.
+- **Bot reports enhancement:** when you report a bot, the profile's headline is sent along with the report. I'm collecting data on what bot accounts look like, with the goal of understanding what bot accounts look like. Ideally I can use this data to automatically detect bot accounts.
+
+## How do I use these features?
+
+**Profile Filters:** Enable in the extension panel. Open the "Profile Filters" section as before; the "include profiles with none listed" option appears on each filter row.
+
+**Auto Chats:** on by default; use the "Auto Chats" switch in the extension popup or panel to turn it off. Open a chat and tap `+` to create a new saved message (title optional). After a message has been saved, tap its `×` to delete it; you'll be asked to confirm. If the row runs off the screen, swipe it, or drag it with your mouse.
+
+**Read Receipts:** open the "Premium Features" section of the popup (Chrome extension) or panel (userscript, bookmarklet), turn on the master toggle, then switch on "Read Receipts". It is off by default.
+
+| Feature                                                   | Chrome extension | Userscript | Bookmarklet |
+| --------------------------------------------------------- | ---------------- | ---------- | ----------- |
+| **Auto Chats**                                            | Yes              | Yes        | Yes         |
+| **Premium Features**                                      |                  |            |             |
+| &nbsp;&nbsp;↳ Location spoofing                           | Yes              | Yes        | No          |
+| &nbsp;&nbsp;↳ Profiles outside your free radius           | Yes              | Yes        | Yes         |
+| &nbsp;&nbsp;↳ Hide / unhide sent photos                   | Yes              | Yes        | Yes         |
+| &nbsp;&nbsp;↳ Read Receipts                               | Yes              | Yes        | Yes         |
 
 ## What's next?
 
+- Carry over the "what's next?" from 0.4:
+    - dismissing profiles from the map
+    - fake profile detection
+- Talking with users, working around the block limit
+
+- Pinning profiles: this proves technically infeasible
+
 <hr />
 
-<SniffiesInstallPicker />
+<SniffiesInstallPicker version={frontmatter.version} />
 
 <hr />
 
