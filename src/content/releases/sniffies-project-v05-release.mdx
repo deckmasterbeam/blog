@@ -1,7 +1,7 @@
 ---
-title: "Sniffies Project v0.5.0: Read Receipts, Auto Chats, and Better Filters"
+title: "Sniffies Project v0.5.0: Read Receipts, Saved Phrases, and Better Filters"
 date: 2026-11-18
-description: "Read receipts, auto chats, filters that can include profiles where filter prop = undefined, bug fixes"
+description: "Read receipts, saved phrases, filters that can include profiles where filter prop = undefined, bug fixes"
 draft: false
 version: "0.5.0"
 project: SniffiesProject
@@ -13,7 +13,7 @@ import SniffiesPrivacyPolicy from "../../components/ui/SniffiesPrivacyPolicy.ast
 
 ## What's new?
 
-A few new features in this release: Read Receipts, Auto Chats, and improvements to Profile Filters.
+A few new features in this release: Read Receipts, Saved Phrases, and improvements to Profile Filters.
 
 ### Read Receipts
 
@@ -23,11 +23,11 @@ The marker updates when you open or reload a chat. It does not update live while
 
 ![Messages sent by a free account can see the read receipt of other accounts after chat initialization](../media/sniffies-project-v05-read-receipt.jpg)
 
-### Auto Chats
+### Saved Phrases
 
-Grindr has a cool feature that allows users to save messages so that they can easily sent them later. A row of saved messages sits above the chat input. Tapping a saved auto chat message fills the chat input so you can quickly and easily send saved messages. You can give each message an optional title, which is shown on the button instead of the full text. These messages get saved in your browser's local storage.
+Grindr has a cool feature that allows users to save messages so that they can easily sent them later. A row of saved messages sits above the chat input. Tapping a saved phrase fills the chat input so you can quickly and easily send saved messages. You can give each message an optional title, which is shown on the button instead of the full text. These messages get saved in your browser's local storage.
 
-![An example of auto chats that a user has entered](../media/sniffies-project-v05-auto-chat.png)
+![An example of saved phrases that a user has entered](../media/sniffies-project-v05-auto-chat.png)
 
 ### Better Profile Filters
 
@@ -51,13 +51,13 @@ As before, filters apply to the map only. Your chats are never hidden.
 
 **Profile Filters:** Enable in the extension panel. Open the "Profile Filters" section as before; the "include profiles with none listed" option appears on each filter row.
 
-**Auto Chats:** on by default; use the "Auto Chats" switch in the extension popup or panel to turn it off. Open a chat and tap `+` to create a new saved message (title optional). After a message has been saved, tap its `×` to delete it; you'll be asked to confirm. If the row runs off the screen, swipe it, or drag it with your mouse.
+**Saved Phrases:** on by default; use the "Saved Phrases" switch in the extension popup or panel to turn it off. Open a chat and tap `+` to create a new saved message (title optional). After a message has been saved, tap its `×` to delete it; you'll be asked to confirm. If the row runs off the screen, swipe it, or drag it with your mouse.
 
 **Read Receipts:** open the "Premium Features" section of the popup (Chrome extension) or panel (userscript, bookmarklet), turn on the master toggle, then switch on "Read Receipts". It is off by default.
 
 | Feature                                                   | Chrome extension | Userscript | Bookmarklet |
 | --------------------------------------------------------- | ---------------- | ---------- | ----------- |
-| **Auto Chats**                                            | Yes              | Yes        | Yes         |
+| **Saved Phrases**                                          | Yes              | Yes        | Yes         |
 | **Premium Features**                                      |                  |            |             |
 | &nbsp;&nbsp;↳ Location spoofing                           | Yes              | Yes        | No          |
 | &nbsp;&nbsp;↳ Profiles outside your free radius           | Yes              | Yes        | Yes         |
