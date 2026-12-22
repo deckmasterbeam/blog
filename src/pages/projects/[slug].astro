@@ -47,7 +47,11 @@ if (hasLocalContent) {
 }
 ---
 
-<ProjectPage title={post.data.title} description={post.data.description}>
+<ProjectPage
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.image}
+>
   <header class="project-header">
     <h1>{post.data.title}</h1>
     {

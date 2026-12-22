@@ -32,6 +32,7 @@ const projects = defineCollection({
     draft: z.boolean().default(false),
     repo: z.string().url().optional(),
     site: z.string().url().optional(),
+    image: z.string().optional(), // link-preview image, a path under /public
     project: z.string(), // matches `project` on related release posts
     contentWarning: z.enum(contentWarningKeys).optional(), // key into contentWarnings.ts
   }),
