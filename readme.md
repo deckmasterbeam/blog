@@ -111,12 +111,12 @@ blog/
 
 Content lives in four collections, each a folder of `.md` / `.mdx` files. Schemas are defined in [`src/content.config.ts`](src/content.config.ts), so frontmatter is type-checked. The collection a file lives in decides where it appears:
 
-| Collection  | Folder                 | Listing     | Detail page          |
-| ----------- | ---------------------- | ----------- | -------------------- |
-| `blog`      | `src/content/blog/`     | `/blog`     | `/blog/[slug]`       |
-| `projects`  | `src/content/projects/` | `/projects` | `/projects/[slug]`   |
-| `releases`  | `src/content/releases/` | `/releases` | `/releases/[slug]`   |
-| `career`    | `src/content/career/`   | `/career`   | `/career/[slug]`     |
+| Collection | Folder                  | Listing     | Detail page        |
+| ---------- | ----------------------- | ----------- | ------------------ |
+| `blog`     | `src/content/blog/`     | `/blog`     | `/blog/[slug]`     |
+| `projects` | `src/content/projects/` | `/projects` | `/projects/[slug]` |
+| `releases` | `src/content/releases/` | `/releases` | `/releases/[slug]` |
+| `career`   | `src/content/career/`   | `/career`   | `/career/[slug]`   |
 
 ### `tags` vs `project`
 
@@ -127,16 +127,16 @@ Content lives in four collections, each a folder of `.md` / `.mdx` files. Schema
 
 Common to all collections: `title`, `date`, `description` (all required), `draft` (default `false`), and `contentWarning` (optional).
 
-| Field            | Collections           | Notes                                                                                          |
-| ---------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
-| `tags`           | blog                  | Optional array of display labels. Doesn't affect routing.                                      |
-| `project`        | projects, releases    | Required. Links releases to their project.                                                     |
-| `repo`           | blog, projects, releases | Optional URL. PostCard renders a "View repo" link when present.                             |
-| `site`           | projects              | Optional URL.                                                                                  |
-| `version`        | releases              | Optional.                                                                                      |
-| `private`        | releases              | `true` pulls it from the public site: no page, and it's left out of the list and project page. |
-| `company`        | career                | Optional.                                                                                      |
-| `contentWarning` | all                   | Optional. Must be a key in `src/content/contentWarnings.ts` (currently `sniffies`).            |
+| Field            | Collections              | Notes                                                                                          |
+| ---------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| `tags`           | blog                     | Optional array of display labels. Doesn't affect routing.                                      |
+| `project`        | projects, releases       | Required. Links releases to their project.                                                     |
+| `repo`           | blog, projects, releases | Optional URL. PostCard renders a "View repo" link when present.                                |
+| `site`           | projects                 | Optional URL.                                                                                  |
+| `version`        | releases                 | Optional.                                                                                      |
+| `private`        | releases                 | `true` pulls it from the public site: no page, and it's left out of the list and project page. |
+| `company`        | career                   | Optional.                                                                                      |
+| `contentWarning` | all                      | Optional. Must be a key in `src/content/contentWarnings.ts` (currently `sniffies`).            |
 
 Example frontmatter for each type:
 
@@ -196,4 +196,3 @@ import DemoWidget from "../components/ui/DemoWidget.tsx";
 
 <DemoWidget client:visible />
 ```
-

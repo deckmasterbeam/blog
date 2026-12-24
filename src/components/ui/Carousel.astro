@@ -11,23 +11,38 @@ const { images } = Astro.props;
 
 <div class="carousel" data-carousel>
   <div class="stage">
-    <button type="button" class="arrow" data-prev aria-label="Previous image">‹</button>
+    <button type="button" class="arrow" data-prev aria-label="Previous image"
+      >‹</button
+    >
     <div class="track" data-track>
       {
         images.map((img, i) => (
           <figure class="slide">
-            <Image src={img.src} alt={img.alt} widths={[480, 720, 1080]} sizes="(max-width: 680px) 100vw, 680px" loading={i === 0 ? "eager" : "lazy"} />
+            <Image
+              src={img.src}
+              alt={img.alt}
+              widths={[480, 720, 1080]}
+              sizes="(max-width: 680px) 100vw, 680px"
+              loading={i === 0 ? "eager" : "lazy"}
+            />
           </figure>
         ))
       }
     </div>
-    <button type="button" class="arrow" data-next aria-label="Next image">›</button>
+    <button type="button" class="arrow" data-next aria-label="Next image"
+      >›</button
+    >
   </div>
 
   <div class="thumbs">
     {
       images.map((img, i) => (
-        <button type="button" class="thumb" data-thumb={i} aria-label={`Show image ${i + 1}`}>
+        <button
+          type="button"
+          class="thumb"
+          data-thumb={i}
+          aria-label={`Show image ${i + 1}`}
+        >
           <Image src={img.src} alt="" width={96} />
         </button>
       ))
@@ -140,7 +155,9 @@ const { images } = Astro.props;
     const track = root.querySelector<HTMLElement>("[data-track]")!;
     const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
     const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
-    const thumbs = [...root.querySelectorAll<HTMLButtonElement>("[data-thumb]")];
+    const thumbs = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-thumb]"),
+    ];
     const count = thumbs.length;
 
     const current = () => Math.round(track.scrollLeft / track.clientWidth);

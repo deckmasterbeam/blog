@@ -19,15 +19,13 @@ import weightFilter from "../media/sniffies-project-v05-weight-filter.png";
 import sexualityFilter from "../media/sniffies-project-v05-sexuality-filter.png";
 import bodyFilter from "../media/sniffies-project-v05-body-filter.png";
 import positionFilter from "../media/sniffies-project-v05-position-filter.png";
-import ageFilter from "../media/sniffies-project-v05-age-filter.png"
+import ageFilter from "../media/sniffies-project-v05-age-filter.png";
 import report1 from "../media/sniffies-project-v04-report-1.png";
 import report2 from "../media/sniffies-project-v04-report-2.png";
 
 [Sniffies.com](https://sniffies.com), in the most general terms, is a social networking platform for connecting people based on shared interests and location. IYKYK.
 
 The "Sniffies Project" is a set of features that expand functionality for Sniffies. It builds as a Chrome extension, an iOS/desktop/Android userscript, and a bookmarklet.
-
-**Account types:** This tool has only been tested against free and paid Sniffies accounts. It has not been tested against anonymous accounts.
 
 ## Features
 
@@ -37,7 +35,7 @@ Sniffies puts some features behind a paid subscription. "Premium Features" is a 
 
 **How to use it:** open the "Premium Features" section, turn on the toggle, then turn on whichever sub-features you want.
 
-#### Location spoofing
+#### Premium Feature: Location spoofing
 
 Override the GPS coordinates Sniffies sees so that you can browse the map from anywhere.
 
@@ -50,17 +48,17 @@ Override the GPS coordinates Sniffies sees so that you can browse the map from a
   ]}
 />
 
-**How to use it:** switch on "Location spoofing", then click "Travel Mode" on the map. Search for a location and press enter. After the search completes (don't manually move the map), click Sniffies' "Travel Here" button. On reload, the map will be centered on the searched location.
+**How to use it:** switch on "Location spoofing", then click "Travel Mode" on the map. Search for a location and press enter. After the search completes (don't manually move the map), click the "Travel Here" button. On reload, the map will be centered on the searched location.
 
-#### Opening profiles outside your free radius
+#### Premium Feature: Opening profiles outside your free radius
 
 Click on, view, and chat with profiles outside the free geofence.
 
 **Supported on:** Chrome Extension, Userscript, Bookmarklet.
 
-**How to use it:** switch on "Open profiles outside boundary", then click any profile on the map.
+**How to use it:** switch on "Open profiles outside boundary" and the free radius disappears.
 
-#### Hiding sent photos
+#### Premium Feature: Hiding sent photos
 
 Hide or unhide photos you've sent. Press on a sent photo until it reveals the options to "Hide Photo" or "Unhide Photo". Or, in the profile menu, click "Hide all Photos" or "Unhide all Photos".
 
@@ -68,9 +66,9 @@ Hide or unhide photos you've sent. Press on a sent photo until it reveals the op
 
 **How to use it:** switch on "Hide sent photos", then use the buttons as usual. The page reloads afterward so the photo shows as hidden.
 
-#### Read receipts
+#### Premium Feature: Read receipts
 
-Shows a "Seen" marker under the last message you sent that the other person has read, like the one Sniffies shows paid accounts. If you have Sniffies Plus, the marker Sniffies adds is left alone.
+Shows a "Seen" marker under the last message you sent that the other person has read, like the one Sniffies shows paid accounts.
 
 **Supported on:** Chrome Extension, Userscript, Bookmarklet.
 
@@ -91,18 +89,20 @@ Report suspected bot accounts (malware-link spammers, fake "OnlyFans" profiles) 
   ]}
 />
 
-**How to use it:** open the panel and turn on "Block Bot Accounts". The blocked-account list updates automatically and will filter out any reported bots. If you come across a bot, tap the report button on its profile and submit a report; validated reports get filtered out for everyone with blocking enabled.
+**How to use it:** open the panel and turn on "Block Bot Accounts". The blocked-account list updates automatically and will filter out any reported bots. If you come across a bot, tap the report button on its profile and submit a report.
 
 ### Profile filters
 
-Adds new filters to the Sniffies filter menu: 
-- Gender: filter to include/exclude any combination of: men, women, non-binary, undefined.
+Adds new filters to the Sniffies filter menu:
+
+- Gender: filter to include or exclude any combination of: men, women, non-binary, undefined.
 - Height and Weight
-- Online After: Similar to online now, but it filters down profiles to only the users who have been online within N minutes (rolling or static length of time)
+- Online After: Like "Online Now", "Online After" only shows profiles that have been online within the last N minutes
 
 Modifies existing filters in the Sniffies filter menu:
+
 - Lifts the "Choose up to 3" cap on Sniffies Sexuality, Body Type and Position filters (raising it to an arbitrarily high "Choose up to 99").
-- Every filter now includes an "include profiles with none listed" option.  With an age filter on, for example, you can still see profiles that have no age listed. Without it, those profiles are hidden.
+- Every filter now includes an "include profiles with none listed" option. With an age filter on, for example, you can still see profiles that have no age listed. By default, if you have the age filter turned on and a profile hasn't specified their age, that profile would be filtered out of your view.
 
 **Supported on:** Chrome Extension and Userscript for everything; Bookmarklet for the raised selection caps only.
 
@@ -122,23 +122,17 @@ Modifies existing filters in the Sniffies filter menu:
 
 ### Saved phrases
 
-A row of your saved messages above the chat input. They're saved in your browser's storage for sniffies.com.
+A row of your saved phrases above the chat input.
 
 **Supported on:** Chrome Extension, Userscript, Bookmarklet.
 
 ![An example of saved phrases that a user has entered](../media/sniffies-project-v05-saved-phrases.png)
 
-**How to use it:** it's on by default; use the "Saved Phrases" switch in the extension popup or panel to turn it off. Open a chat and tap `+` to save a message, with an optional title. Tap a saved message to put it in the chat input, replacing anything already typed there, then press Send. Tap its `×` to remove it (you'll be asked to confirm). If the row runs off the screen, swipe it, or drag it with your mouse.
-
-### Report a problem
-
-A "Report a problem" button at the bottom of the extension popup or panel. Describe what went wrong and, if you'd like a reply, add an email address (optional). The report is sent with your Sniffies user GUID and the client version.
-
-**Supported on:** Chrome Extension, Userscript, Bookmarklet.
+**How to use it:** use the "Saved Phrases" switch in the extension popup or panel to turn it on. Open a chat and tap the `+` above the chat bar to create a new saved phrase (with an optional title). Tap a saved phrase to put it in the chat input, replacing anything already typed there. Tap its `×` to remove it (you'll be asked to confirm). If the row runs off the screen, swipe it or drag it with your mouse to navigate.
 
 <LinkButton
   href="/projects/sniffies-project/install/"
-  label="Install Sniffies Tools"
+  label="Install Sniffies Project"
 />
 
 ## Platform support at a glance
@@ -171,25 +165,25 @@ A "Report a problem" button at the bottom of the extension popup or panel. Descr
       </th>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Location spoofing</td>
+      <td style="padding-left: 1.5em">Location spoofing</td>
       <td>✅</td>
       <td>✅</td>
       <td>—</td>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Profiles outside free radius</td>
+      <td style="padding-left: 1.5em">Profiles outside free radius</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Hide / unhide sent photos</td>
+      <td style="padding-left: 1.5em">Hide / unhide sent photos</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Read receipts</td>
+      <td style="padding-left: 1.5em">Read receipts</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
@@ -200,14 +194,16 @@ A "Report a problem" button at the bottom of the extension popup or panel. Descr
       </th>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Gender, Height, Weight, Online After</td>
+      <td style="padding-left: 1.5em">
+        New filters: Gender, Height, Weight, Online After
+      </td>
       <td>✅</td>
       <td>✅</td>
       <td>—</td>
     </tr>
     <tr>
       <td style="padding-left: 1.5em">
-        ↳ Raised Sexuality / Body Type / Position selection caps
+        Existing filter modifications: Sexuality / Body Type / Position
       </td>
       <td>✅</td>
       <td>✅</td>
@@ -216,7 +212,9 @@ A "Report a problem" button at the bottom of the extension popup or panel. Descr
   </tbody>
 </table>
 
-"Userscript" covers three install paths that all run the same build: the Userscripts app on iOS Safari, and Tampermonkey on desktop or Android.
+## Notes
+
+- "Userscript" covers three install paths that all run the same build: the Userscripts app on iOS Safari, and Tampermonkey on desktop or Android.
 
 Not sure which build you need?
 
