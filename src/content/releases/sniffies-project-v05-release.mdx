@@ -1,31 +1,96 @@
 ---
-title: "Sniffies Project v0.5"
-date: 2026-01-01
-description: ""
-draft: true
-projectTag: SniffiesProject
+title: "Sniffies Project v0.5.0: Read Receipts, Saved Phrases, and Better Filters"
+date: 2026-12-26
+description: "Read receipts, saved phrases, filters that can include profiles with blank fields, bug fixes"
+draft: false
+version: "0.5.0"
+project: SniffiesProject
 contentWarning: sniffies
 ---
 
 import SniffiesInstallPicker from "../../components/ui/SniffiesInstallPicker.astro";
 import SniffiesPrivacyPolicy from "../../components/ui/SniffiesPrivacyPolicy.astro";
 
-## Previous whats next:
-
-- **Dismiss from map:** hide a profile from the map for 24 hours without blocking them.
-- **Auto-detecting fake profiles:** auto block and auto report profiles with content that suggest they are fake, ex: "Subscribe to my OF".
-- **Auto chat:** Grindr-style saved chat messages
-- **Pinnging profiles:** Another premium feature I think I can make work through the project.
-
 ## What's new?
 
+A few new features in this release: read receipts, saved phrases, and improvements to profile filtering.
 
+### Read receipts
+
+Paid Sniffies accounts see a "Seen" marker under the last message you sent that the other person has read. Free Sniffies accounts don't show this read receipt, but Sniffies sends read receipt data to all accounts when a chat loads. I think that's super interesting: it's just the client that decides whether to show it.
+
+The "Seen" marker updates when you open or reload a chat. It does not update live while the chat is open. This is because Sniffies pushes new read receipts over a websocket, but only for paid accounts. Since the Sniffies project can only read the read receipts from message initialization, you need to reload the chat in order to see the read receipt update.
+
+![Messages sent by a free account can see the read receipt of other accounts after chat initialization](../media/sniffies-project-v05-read-receipt.jpg)
+
+### Saved phrases
+
+Grindr has a cool feature that allows users to save phrases so that they can easily send them later. People usually use this as a way of saving a detailed answer to the "What are you into?" question. This feature allows users to define saved phrases that sit above the chat input. Tapping a saved phrase fills the chat input so you can quickly and easily send saved messages. You can give each message an optional title, which is shown on the button instead of the full text.
+
+![An example of saved phrases that a user has entered](../media/sniffies-project-v05-saved-phrases.png)
+
+### Better profile filters
+
+Profile filters got the biggest rework since 0.4.
+
+- **Include profiles with none listed:** every filter now has an "include profiles with none listed" option. By default, when filtering on some attribute, Sniffies filters out profiles that leave that attribute blank. For example, the age filter will filter out profiles with no age. Check this option to keep those profiles visible.
+- **Filter replacement fixes:** several bugs in how my filters replace Sniffies filters are fixed.
+- **Metric and imperial:** height and weight filters now read the unit setting from your Sniffies settings properly.
+- **Online after vs. cruising now:** turning on "Online after" now turns off "Cruising now", since the two contradict each other.
+
+![Age filter shows "include profiles with none listed" option](../media/sniffies-project-v05-age-filter.png)
+
+### Smaller changes
+
+- **Report a problem:** a new report path that ideally makes it easier to report a problem with the extension.
+- **Bot reports enhancement:** when you report a bot, the profile's headline is sent along with the report. I'm collecting data on what bot accounts look like, with the goal of having the client automatically filter out clear bot accounts.
+
+## Feature support
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>Chrome Extension</th>
+      <th>Userscript</th>
+      <th>Bookmarklet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Saved phrases</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Read receipts</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>
+        Improvements to new filters: Gender, Height, Weight, Online After
+      </td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
 
 ## What's next?
 
+- dismissing profiles from the map
+- client-side bot detection
+- Pinning profiles
+  - Surprisingly, this is a route that Sniffies blocks free users from accessing. Unfortunately, this means that recreating profile pinning is technically infeasible.
+- someone on reddit mentioned the idea of a car-play integration, thought that would be a fun problem to investigate
+
 <hr />
 
-<SniffiesInstallPicker />
+<SniffiesInstallPicker version={frontmatter.version} />
 
 <hr />
 

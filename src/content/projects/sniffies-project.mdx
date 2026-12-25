@@ -4,7 +4,8 @@ date: 2026-06-26
 description: "A set of browser extensions and user scripts to recreate and expand functionality in Sniffies"
 draft: false
 repo: https://github.com/deckmasterbeam/SniffiesProjects
-projectTag: SniffiesProject
+project: SniffiesProject
+image: /images/sniffies-project-icon.png
 contentWarning: sniffies
 ---
 
@@ -12,18 +13,19 @@ import LinkButton from "../../components/ui/LinkButton.astro";
 import Carousel from "../../components/ui/Carousel.astro";
 import locationSpoof1 from "../media/sniffies-project-v04-location-spoof-1.png";
 import locationSpoof2 from "../media/sniffies-project-v04-location-spoof-2.png";
-import genderFilter from "../media/sniffies-project-v04-gender-filter.png";
-import heightFilter from "../media/sniffies-project-v04-height-filter.png";
-import weightFilter from "../media/sniffies-project-v04-weight-filter.png";
-import sexualityFilter from "../media/sniffies-project-v04-sexuality-filter.png";
-import bodyFilter from "../media/sniffies-project-v04-body-filter.png";
-import positionFilter from "../media/sniffies-project-v04-position-filter.png";
+import genderFilter from "../media/sniffies-project-v05-gender-filter.png";
+import heightFilter from "../media/sniffies-project-v05-height-filter.png";
+import weightFilter from "../media/sniffies-project-v05-weight-filter.png";
+import sexualityFilter from "../media/sniffies-project-v05-sexuality-filter.png";
+import bodyFilter from "../media/sniffies-project-v05-body-filter.png";
+import positionFilter from "../media/sniffies-project-v05-position-filter.png";
+import ageFilter from "../media/sniffies-project-v05-age-filter.png";
 import report1 from "../media/sniffies-project-v04-report-1.png";
 import report2 from "../media/sniffies-project-v04-report-2.png";
 
-The "Sniffies Project" is a set of tools that recreate and expand functionality for [sniffies.com](https://sniffies.com). It builds as a Chrome extension, an iOS/desktop/Android userscript, and a bookmarklet.
+[Sniffies.com](https://sniffies.com), in the most general terms, is a social networking platform for connecting people based on shared interests and location. IYKYK.
 
-**Account types:** This tool has only been tested against free and paid Sniffies accounts. It has not been tested against anonymous accounts.
+The "Sniffies Project" is a set of features that expand functionality for Sniffies. It builds as a Chrome extension, an iOS/desktop/Android userscript, and a bookmarklet.
 
 ## Features
 
@@ -33,7 +35,7 @@ Sniffies puts some features behind a paid subscription. "Premium Features" is a 
 
 **How to use it:** open the "Premium Features" section, turn on the toggle, then turn on whichever sub-features you want.
 
-#### Location spoofing
+#### Premium Feature: Location spoofing
 
 Override the GPS coordinates Sniffies sees so that you can browse the map from anywhere.
 
@@ -46,23 +48,33 @@ Override the GPS coordinates Sniffies sees so that you can browse the map from a
   ]}
 />
 
-**How to use it:** switch on "Location spoofing", then click "Travel Mode" on the map. Search for a location and press enter. After the search completes (don't manually move the map), click Sniffies' "Travel Here" button. On reload, the map will be centered on the searched location.
+**How to use it:** switch on "Location spoofing", then click "Travel Mode" on the map. Search for a location and press enter. After the search completes (don't manually move the map), click the "Travel Here" button. On reload, the map will be centered on the searched location.
 
-#### Opening profiles outside your free radius
+#### Premium Feature: Opening profiles outside your free radius
 
 Click on, view, and chat with profiles outside the free geofence.
 
 **Supported on:** Chrome Extension, Userscript, Bookmarklet.
 
-**How to use it:** switch on "Open profiles outside boundary", then click any profile on the map.
+**How to use it:** switch on "Open profiles outside boundary" and the free radius disappears.
 
-#### Hiding sent photos
+#### Premium Feature: Hiding sent photos
 
 Hide or unhide photos you've sent. Press on a sent photo until it reveals the options to "Hide Photo" or "Unhide Photo". Or, in the profile menu, click "Hide all Photos" or "Unhide all Photos".
 
 **Supported on:** Chrome Extension, Userscript, Bookmarklet.
 
 **How to use it:** switch on "Hide sent photos", then use the buttons as usual. The page reloads afterward so the photo shows as hidden.
+
+#### Premium Feature: Read receipts
+
+Shows a "Seen" marker under the last message you sent that the other person has read, like the one Sniffies shows paid accounts.
+
+**Supported on:** Chrome Extension, Userscript, Bookmarklet.
+
+![Messages sent by a free account can see the read receipt of other accounts after chat initialization](../media/sniffies-project-v05-read-receipt.jpg)
+
+**How to use it:** switch on "Read Receipts". The marker updates when you open or reload a chat, not live while the chat is open, so reload to check for a new "Seen".
 
 ### Bot reporting & blocking
 
@@ -77,30 +89,50 @@ Report suspected bot accounts (malware-link spammers, fake "OnlyFans" profiles) 
   ]}
 />
 
-**How to use it:** open the panel and turn on "Block Bot Accounts". The blocked-account list updates automatically and will filter out any reported bots. If you come across a bot, tap the report button on its profile and submit a report; validated reports get filtered out for everyone with blocking enabled.
+**How to use it:** open the panel and turn on "Block Bot Accounts". The blocked-account list updates automatically and will filter out any reported bots. If you come across a bot, tap the report button on its profile and submit a report.
 
 ### Profile filters
 
-Adds extra filters to Sniffies' filter menu: Gender, Height, Weight and Online After. It also lifts the "Choose up to 3" cap on Sniffies' own Sexuality, Body Type and Position filters (raising it to an arbitrarily high "Choose up to 99").
+Adds new filters to the Sniffies filter menu:
+
+- Gender: filter to include or exclude any combination of: men, women, non-binary, undefined.
+- Height and Weight
+- Online After: Like "Online Now", "Online After" only shows profiles that have been online within the last N minutes
+
+Modifies existing filters in the Sniffies filter menu:
+
+- Lifts the "Choose up to 3" cap on Sniffies Sexuality, Body Type and Position filters (raising it to an arbitrarily high "Choose up to 99").
+- Every filter now includes an "include profiles with none listed" option. With an age filter on, for example, you can still see profiles that have no age listed. By default, if you have the age filter turned on and a profile hasn't specified their age, that profile would be filtered out of your view.
 
 **Supported on:** Chrome Extension and Userscript for everything; Bookmarklet for the raised selection caps only.
 
 <Carousel
   images={[
-    { src: genderFilter, alt: "Gender filter in the profile" },
-    { src: heightFilter, alt: "Height filter in the profile" },
-    { src: weightFilter, alt: "Weight filter in the profile" },
-    { src: sexualityFilter, alt: "Sexuality filter in the profile" },
-    { src: bodyFilter, alt: "Body type filter in the profile" },
-    { src: positionFilter, alt: "Position filter in the profile" },
+    { src: genderFilter, alt: "Gender filter in the filter menu" },
+    { src: heightFilter, alt: "Height filter in the filter menu" },
+    { src: weightFilter, alt: "Weight filter in the filter menu" },
+    { src: ageFilter, alt: "Age filter in the filter menu" },
+    { src: sexualityFilter, alt: "Sexuality filter in the filter menu" },
+    { src: bodyFilter, alt: "Body type filter in the filter menu" },
+    { src: positionFilter, alt: "Position filter in the filter menu" },
   ]}
 />
 
-**How to use it:** open the panel, turn on "Profile Filters", then open the filter menu. Gender, Height, Weight and Online After will appear in the menu. Changes to these filters require a page reload to take effect. Click the "Reload to apply" button to reload quickly.
+**How to use it:** open the extension panel, turn on "Expanded Filters", then open the filter menu. Gender, Height, Weight and Online After will appear in the menu. Changes to these filters require a page reload to take effect. Click the "Reload to apply" button to reload quickly.
+
+### Saved phrases
+
+A row of your saved phrases above the chat input.
+
+**Supported on:** Chrome Extension, Userscript, Bookmarklet.
+
+![An example of saved phrases that a user has entered](../media/sniffies-project-v05-saved-phrases.png)
+
+**How to use it:** use the "Saved Phrases" switch in the extension popup or panel to turn it on. Open a chat and tap the `+` above the chat bar to create a new saved phrase (with an optional title). Tap a saved phrase to put it in the chat input, replacing anything already typed there. Tap its `×` to remove it (you'll be asked to confirm). If the row runs off the screen, swipe it or drag it with your mouse to navigate.
 
 <LinkButton
   href="/projects/sniffies-project/install/"
-  label="Install Sniffies Tools"
+  label="Install Sniffies Project"
 />
 
 ## Platform support at a glance
@@ -116,6 +148,12 @@ Adds extra filters to Sniffies' filter menu: Gender, Height, Weight and Online A
   </thead>
   <tbody>
     <tr>
+      <td>Saved phrases</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
       <td>Bot reporting & blocking</td>
       <td>✅</td>
       <td>✅</td>
@@ -127,19 +165,25 @@ Adds extra filters to Sniffies' filter menu: Gender, Height, Weight and Online A
       </th>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Location spoofing</td>
+      <td style="padding-left: 1.5em">Location spoofing</td>
       <td>✅</td>
       <td>✅</td>
       <td>—</td>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Profiles outside free radius</td>
+      <td style="padding-left: 1.5em">Profiles outside free radius</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Hide / unhide sent photos</td>
+      <td style="padding-left: 1.5em">Hide / unhide sent photos</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td style="padding-left: 1.5em">Read receipts</td>
       <td>✅</td>
       <td>✅</td>
       <td>✅</td>
@@ -150,14 +194,16 @@ Adds extra filters to Sniffies' filter menu: Gender, Height, Weight and Online A
       </th>
     </tr>
     <tr>
-      <td style="padding-left: 1.5em">↳ Gender, Height, Weight, Online After</td>
+      <td style="padding-left: 1.5em">
+        New filters: Gender, Height, Weight, Online After
+      </td>
       <td>✅</td>
       <td>✅</td>
       <td>—</td>
     </tr>
     <tr>
       <td style="padding-left: 1.5em">
-        ↳ Raised Sexuality / Body Type / Position selection caps
+        Existing filter modifications: Sexuality / Body Type / Position
       </td>
       <td>✅</td>
       <td>✅</td>
@@ -166,7 +212,10 @@ Adds extra filters to Sniffies' filter menu: Gender, Height, Weight and Online A
   </tbody>
 </table>
 
-"Userscript" covers three install paths that all run the same build: the Userscripts app on iOS Safari, and Tampermonkey on desktop or Android.
+## Notes
+
+- "Userscript" covers three install paths that all run the same build: the Userscripts app on iOS Safari, and Tampermonkey on desktop or Android.
+- This tool has only been tested against free and paid Sniffies accounts. It has not been tested against anonymous accounts.
 
 Not sure which build you need?
 

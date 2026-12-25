@@ -7,9 +7,13 @@ import themeInit from "../scripts/theme-init.js?raw";
 interface Props {
   title: string;
   description?: string;
+  image?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
+const imageUrl = image
+  ? new URL(image, Astro.site ?? Astro.url).href
+  : undefined;
 ---
 
 <!doctype html>
@@ -21,6 +25,17 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {
+      imageUrl && (
+        <>
+          <meta property="og:image" content={imageUrl} />
+          <meta name="twitter:card" content="summary" />
+          <meta name="twitter:image" content={imageUrl} />
+        </>
+      )
+    }
   </head>
   <body>
     <div class="container">

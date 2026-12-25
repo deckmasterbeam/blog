@@ -32,7 +32,8 @@ const projects = defineCollection({
     draft: z.boolean().default(false),
     repo: z.string().url().optional(),
     site: z.string().url().optional(),
-    projectTag: z.string(), // matches the tag on related release posts
+    image: z.string().optional(), // link-preview image, a path under /public
+    project: z.string(), // matches `project` on related release posts
     contentWarning: z.enum(contentWarningKeys).optional(), // key into contentWarnings.ts
   }),
 });
@@ -47,7 +48,7 @@ const releases = defineCollection({
     private: z.boolean().default(false), // pulled from the public site after being published
     version: z.string().optional(),
     repo: z.string().url().optional(),
-    projectTag: z.string(),
+    project: z.string(), // matches `project` on the project landing page
     contentWarning: z.enum(contentWarningKeys).optional(), // key into contentWarnings.ts
   }),
 });
@@ -57,10 +58,9 @@ const career = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    description: z.string(),
+    description: z.string().optional(),
     draft: z.boolean().default(false),
     company: z.string().optional(),
-    embedUrl: z.string().url().optional(), // e.g. a LinkedIn post, YouTube video, or tweet to embed
     contentWarning: z.enum(contentWarningKeys).optional(), // key into contentWarnings.ts
   }),
 });
